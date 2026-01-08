@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Scheduler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🗓 Task Scheduler</h1>
+    {% if reminders %}
+<div style="background:#fff3cd; padding:10px; border-radius:6px; margin-bottom:10px;">
+    <b>🔔 Reminder</b>
+    <ul>
+        {% for r in reminders %}
+            <li>{{ r }} (Time reached)</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task" required>
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul>
+    {% for task in tasks %}
+      <li style="{% if task.status == 'Completed' %}opacity:0.5; text-decoration:line-through;{% endif %}">
+        <b>{{ task.task }}</b><br>
+        📅 {{ task.date }} ⏰ {{ task.time }}<br>
+        Status: {{ task.status }}
+
+        {% if task.status == 'Pending' %}
+            <a href="/complete/{{ task.id }}">✔</a>
+        {% endif %}
+        <a href="/delete/{{ task.id }}">❌</a>
+      </li>
+    {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
